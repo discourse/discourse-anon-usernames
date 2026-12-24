@@ -15,6 +15,7 @@ RSpec.describe "User invite flow" do
   let(:topic) { Fabricate(:topic) }
   let(:invite) { Invite.generate(topic.user, email: "john@discourse.org", topic: topic) }
   let(:invite_form) { PageObjects::Pages::DiscourseAnonUsernames::InviteFormPage.new }
+
   describe "invite acceptance" do
     it "does not let user leak last names in usernames" do
       invite_form.open(invite.invite_key)
